@@ -42,6 +42,8 @@ public class CanvasManager : MonoBehaviour
 
         GoToMainMenuScreen();
         FadeOut();
+
+        PostProcessingManager.Instance.GetSettings();
     }
 
     public void FadeIn()

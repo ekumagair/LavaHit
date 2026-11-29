@@ -70,7 +70,7 @@ public class OptionsManager : MonoBehaviour
         LocalizationSettings.SelectedLocale = locale;
     }
 
-    public string CurrentLanguage => LocalizationSettings.SelectedLocale.Identifier.Code;
+    public string CurrentLanguage => LocalizationSettings.SelectedLocale != null ? LocalizationSettings.SelectedLocale.Identifier.Code : "en";
 
     public float GetMasterVolume() => GetVolume("MasterVolume");
     public void SetMasterVolume(float value) => SetVolume("MasterVolume", value);

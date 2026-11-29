@@ -41,11 +41,11 @@ public class SaveData
         languageIndex = OptionsManager.Instance.GetLanguageIndex(OptionsManager.Instance.CurrentLanguage);
         languageCode = OptionsManager.Instance.CurrentLanguage;
 
-        postProcessWeight = PostProcessingManager.Instance.Weight;
-        postProcessBloom = PostProcessingManager.Instance.Bloom.active;
-        postProcessAmbientOcclusion = PostProcessingManager.Instance.AmbientOcclusion.active;
-        postProcessMotionBlur = PostProcessingManager.Instance.MotionBlur.active;
-        postProcessColorGrading = PostProcessingManager.Instance.ColorGrading.active;
-        postProcessChromaticAberration = PostProcessingManager.Instance.ChromaticAberration.active;
+        postProcessWeight = OptionsManager.Instance.PostProcessWeight;
+        postProcessBloom = OptionsManager.Instance.PostProcessBloom;
+        postProcessAmbientOcclusion = OptionsManager.Instance.PostProcessAmbientOcclusion;
+        postProcessMotionBlur = OptionsManager.Instance.PostProcessMotionBlur;
+        postProcessColorGrading = OptionsManager.Instance.PostProcessColorGrading;
+        postProcessChromaticAberration = OptionsManager.Instance.PostProcessChromaticAberration;
     }
 }

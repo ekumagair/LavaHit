@@ -43,11 +43,6 @@ public class PostProcessingManager : MonoBehaviour
         Volume.profile.TryGetSettings(out _chromaticAberration);
     }
 
-    void Start()
-    {
-        GetSettings();
-    }
-
     public void GetSettings()
     {
         Weight = OptionsManager.Instance.PostProcessWeight;

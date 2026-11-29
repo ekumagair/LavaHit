@@ -27,6 +27,7 @@ public class LavaBall : MonoBehaviour
         // Bola foi clicada. Mudar velocidade com base no tempo que o jogador segurou o botão do mouse.
         _rigidBody.velocity += Vector3.forward * (120f * ClickManager.tempoSegurandoMouse);
         _impulseStrength = _rigidBody.velocity.magnitude;
+
         chama.SetActive(true);
         impulsionado = true;
 
@@ -43,13 +44,15 @@ public class LavaBall : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.tag == "Obstaculo" && impulsionado == true)
+        Rigidbody rigidBody = collision.gameObject.GetComponent<Rigidbody>();
+
+        if (collision.gameObject.tag == "Obstaculo" && rigidBody != null && impulsionado == true)
         {
             //Debug.Log("Colidiu com obstáculo");
 
-            collision.gameObject.GetComponent<Rigidbody>().useGravity = true;
-            collision.gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.None;
-            collision.gameObject.GetComponent<Rigidbody>().velocity += Vector3.forward;
+            rigidBody.useGravity = true;
+            rigidBody.constraints = RigidbodyConstraints.None;
+            rigidBody.velocity += Vector3.forward;
 
             Instantiate(criarNoImpacto, transform.position, transform.rotation);
 
@@ -58,6 +61,7 @@ public class LavaBall : MonoBehaviour
                 // Se a bola for mais rápida, é mais efetiva.
                 Instantiate(ativarFisicaTrigger, transform.position, new Quaternion(0, 0, 0, 0));
                 AudioManager.Instance.PlaySFXAtPosition(AudioManager.SFX.StonesFalling, transform.position);
+
                 _impulseStrength = 0f;
 
                 if (PlayerScript.takingDamage == false)

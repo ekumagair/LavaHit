@@ -40,6 +40,7 @@ public class PlayerScript : MonoBehaviour
     {
         _invulnerable = false;
 
+        takingDamage = false;
         closeToBarrier = false;
         lost = false;
         timeSeconds = 0;
@@ -65,6 +66,7 @@ public class PlayerScript : MonoBehaviour
                 chaoAtual[i] = Instantiate(chaoPrefab, new Vector3(0, 0, proximaDistancia + (distanciaIntervalo * (i + 1))), transform.rotation);
                 //Destroy(chaoAtual[i], (distanciaIntervalo * distanciaDeCriacao) / (velocidade / 2));
             }
+
             proximaDistancia += distanciaIntervalo;
         }
 
@@ -166,7 +168,7 @@ public class PlayerScript : MonoBehaviour
         {
             Instantiate(objetoTriggerAtivarFisica, transform.position, transform.rotation);
 
-            if (takingDamage == false && _invulnerable == false)
+            if (!takingDamage && !_invulnerable && !lost)
             {
                 StartCoroutine(TakeDamage());
             }

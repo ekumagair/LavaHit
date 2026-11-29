@@ -1,8 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using UnityEditor;
 using UnityEngine;
+
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public class MainMenuScreen : MonoBehaviour
 {
@@ -77,9 +80,9 @@ public class MainMenuScreen : MonoBehaviour
 
     public void QuitGame()
     {
-#if !UNITY_EDITOR && (UNITY_STANDALONE || UNITY_WEBGL)
+#if UNITY_STANDALONE && !UNITY_EDITOR
         Application.Quit();
-#else
+#elif UNITY_EDITOR
         EditorApplication.isPlaying = false;
 #endif
     }

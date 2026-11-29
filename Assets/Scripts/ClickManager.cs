@@ -1,8 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public class ClickManager : MonoBehaviour
 {
@@ -69,10 +72,18 @@ public class ClickManager : MonoBehaviour
             {
                 tempoSegurandoMouse += Time.deltaTime;
             }
+            if (tempoSegurandoMouse > tempoMaxSegurandoMouse)
+            {
+                tempoSegurandoMouse = tempoMaxSegurandoMouse;
+            }
 
             if (Camera.main.fieldOfView > _mainCamFovDefault - 4)
             {
                 Camera.main.fieldOfView -= Time.deltaTime * 30f;
+            }
+            if (Camera.main.fieldOfView < _mainCamFovDefault - 4)
+            {
+                Camera.main.fieldOfView = _mainCamFovDefault - 4;
             }
 
             barraDeForcaFundo.SetActive(true);
