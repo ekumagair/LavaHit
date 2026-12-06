@@ -74,6 +74,9 @@ public class CanvasManager : MonoBehaviour
         HideAllScreens();
         mainMenuScreen.gameObject.SetActive(true);
         mainMenuScreen.ShowText();
+
+        PlayerScript.lost = false;
+        PlayerScript.playing = false;
     }
 
     public void GoToOptionsScreen()

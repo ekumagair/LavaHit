@@ -4,29 +4,26 @@ using UnityEngine;
 
 public class CameraShake : MonoBehaviour
 {
-    private Transform cameraParent;
-
-    private float _shakeDuration = 1f;
-    private float _shakeAmount = 0.5f;
-    private float _shakeTimer = 0;
+    private Transform _cameraParent;
+    private float _shakeAmount;
+    private float _shakeTimer;
 
     void Start()
     {
-        cameraParent = transform.parent;
+        _cameraParent = transform.parent;
     }
 
-    void Update()
+    void LateUpdate()
     {
         CheckEffect();
     }
 
     public void ShakeCamera(float duration, float amount)
     {
-        if (_shakeTimer <= 0)
+        if (_shakeTimer <= 0 || amount >= _shakeAmount)
         {
-            _shakeDuration = duration;
+            _shakeTimer = duration;
             _shakeAmount = amount;
-            _shakeTimer = _shakeDuration;
         }
     }
 
@@ -34,13 +31,16 @@ public class CameraShake : MonoBehaviour
     {
         if (_shakeTimer > 0)
         {
-            transform.position = cameraParent.position + Random.insideUnitSphere * _shakeAmount;
+            transform.position = _cameraParent.position + Random.insideUnitSphere * _shakeAmount;
             _shakeTimer -= Time.deltaTime;
         }
-        else
+        if (_shakeTimer < 0)
         {
             _shakeTimer = 0f;
-            transform.position = cameraParent.position;
+        }
+        if (_shakeTimer == 0)
+        {
+            transform.position = _cameraParent.position;
         }
     }
 }

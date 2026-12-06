@@ -32,6 +32,7 @@ public class DropdownComplement : MonoBehaviour
 
     public void OnClick()
     {
-        AudioManager.Instance.PlaySFX(sfxOnClick);
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX(sfxOnClick);
     }
 }

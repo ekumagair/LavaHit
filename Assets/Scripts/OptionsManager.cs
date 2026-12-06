@@ -63,10 +63,14 @@ public class OptionsManager : MonoBehaviour
 
     public void SetLanguage(string language)
     {
-        if (string.IsNullOrEmpty(language))
+        if (string.IsNullOrEmpty(language) || LocalizationSettings.AvailableLocales == null)
             return;
 
         Locale locale = LocalizationSettings.AvailableLocales.GetLocale(language);
+
+        if (locale == null)
+            return;
+
         LocalizationSettings.SelectedLocale = locale;
     }
 

@@ -32,7 +32,7 @@ public class OptionSlider : MonoBehaviour
 
     public void SetValue(float value)
     {
-        slider.value = value;
+        slider.SetValueWithoutNotify(value);
         SetValueText();
     }
 
@@ -43,6 +43,7 @@ public class OptionSlider : MonoBehaviour
 
     public void OnDragEnd()
     {
-        AudioManager.Instance.PlaySFX(sfxOnDragEnd);
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX(sfxOnDragEnd);
     }
 }

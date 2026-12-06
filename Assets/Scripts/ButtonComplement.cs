@@ -22,6 +22,9 @@ public class ButtonComplement : MonoBehaviour
 
     void OnEnable()
     {
+        if (Button == null || Button.animator == null)
+            return;
+
         Button.animator.Play(Button.animationTriggers.normalTrigger);
     }
 
@@ -32,6 +35,7 @@ public class ButtonComplement : MonoBehaviour
 
     private void OnClick()
     {
-        AudioManager.Instance.PlaySFX(sfxOnClick);
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX(sfxOnClick);
     }
 }

@@ -15,21 +15,30 @@ public class BarrierSpawner : MonoBehaviour
     {
         _playerObj = GameObject.FindGameObjectWithTag("Player");
         _playerScript = _playerObj.GetComponent<PlayerScript>();
-        StartCoroutine(Criar());
+
+        StartCoroutine(Create());
     }
 
-    IEnumerator Criar()
+    private IEnumerator Create()
     {
-        while (PlayerScript.playing == false)
+        while (!PlayerScript.playing)
         {
             // Esperar até o jogador clicar no botão de iniciar.
-            yield return new WaitForEndOfFrame();
+            yield return null;
         }
 
         Instantiate(barreiraPrefab[Random.Range(0, barreiraPrefab.Length)], new Vector3(0, 0, _playerObj.transform.position.z + distancia), transform.rotation);
 
-        yield return new WaitForSeconds(delay / (_playerScript.velocidade / 3));
+        // Esperar para criar a próxima barreira.
+        if (_playerScript.velocidade > 0 && _playerScript.velocidade / 3 > 0)
+        {
+            yield return new WaitForSeconds(delay / (_playerScript.velocidade / 3));
+        }
+        else
+        {
+            yield return null;
+        }
 
-        StartCoroutine(Criar());
+        StartCoroutine(Create());
     }
 }

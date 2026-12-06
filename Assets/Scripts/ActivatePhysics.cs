@@ -11,10 +11,18 @@ public class ActivatePhysics : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
+        if (other == null)
+            return;
+
+        Rigidbody rb = other.GetComponent<Rigidbody>();
+
+        if (rb == null)
+            return;
+
         if (other.gameObject.tag == "Obstaculo")
         {
-            other.gameObject.GetComponent<Rigidbody>().useGravity = true;
-            other.gameObject.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.None;
+            rb.useGravity = true;
+            rb.constraints = RigidbodyConstraints.None;
         }
     }
 }

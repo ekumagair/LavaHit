@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(AudioSource))]
 public class AudioObject : MonoBehaviour
 {
     public AudioClip[] clips;
@@ -27,6 +28,13 @@ public class AudioObject : MonoBehaviour
         }
 
         _audioSource.clip = clips[Random.Range(0, clips.Length)];
+
+        if (_audioSource.clip == null)
+        {
+            Destroy(gameObject);
+            yield break;
+        }
+
         _audioSource.Play();
 
         yield return new WaitForSeconds(_audioSource.clip.length);

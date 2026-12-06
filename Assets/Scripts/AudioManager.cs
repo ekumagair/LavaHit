@@ -35,12 +35,24 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        PlaySFXAtPosition(sfx, Camera.main.transform.position);
+        if (Camera.main != null)
+        {
+            PlaySFXAtPosition(sfx, Camera.main.transform.position);
+        }
+        else
+        {
+            PlaySFXAtPosition(sfx, transform.position);
+        }
     }
 
     public void PlaySFXAtPosition(SFX sfx, Vector3 pos)
     {
-        var sndInstance = Instantiate(audioObjects[(int)sfx]);
+        int sfxIndex = (int)sfx;
+
+        if (audioObjects == null || sfxIndex < 0 || sfxIndex >= audioObjects.Length || audioObjects[sfxIndex] == null)
+            return;
+
+        var sndInstance = Instantiate(audioObjects[sfxIndex]);
         sndInstance.transform.SetParent(transform);
         sndInstance.transform.position = pos;
         sndInstance.PlayAudio();

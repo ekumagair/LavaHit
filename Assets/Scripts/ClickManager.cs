@@ -35,7 +35,17 @@ public class ClickManager : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetMouseButtonUp(0) && PlayerScript.playing == true && _playerScript.vida > 0 && PlayerScript.takingDamage == false)
+        if (!PlayerScript.playing)
+        {
+            if (!PlayerScript.lost)
+                Camera.main.fieldOfView = _mainCamFovDefault;
+
+            tempoSegurandoMouse = 0f;
+            barraDeForcaFundo.SetActive(false);
+            return;
+        }
+
+        if (Input.GetMouseButtonUp(0) && _playerScript.vida > 0 && !PlayerScript.takingDamage)
         {
             // Soltou botão do mouse.
             Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
@@ -44,28 +54,35 @@ public class ClickManager : MonoBehaviour
             if (Physics.Raycast(ray, out hit, 100, podeClicarMask))
             {
                 //Debug.Log("Clicou com força " + tempoSegurandoMouse);
-                LavaBall scriptDoObj = hit.collider.gameObject.GetComponent<LavaBall>();
 
-                if (scriptDoObj.impulsionado == false)
+                Collider hitCollider = hit.collider;
+
+                if (hitCollider != null)
                 {
-                    if (tempoSegurandoMouse <= 0.5f)
-                    {
-                        Instantiate(efeitoImpacto[0], hit.transform.position, transform.rotation);
-                    }
-                    else
-                    {
-                        Instantiate(efeitoImpacto[1], hit.transform.position, transform.rotation);
-                    }
+                    LavaBall lavaBall = hit.collider.gameObject.GetComponent<LavaBall>();
 
-                    scriptDoObj.Clicked();
-                    _playerScript.velocidade += 0.25f;
-                    scriptCameraShake.ShakeCamera(0.25f, tempoSegurandoMouse / 5);
+                    if (lavaBall != null && !lavaBall.impulsionado)
+                    {
+                        if (tempoSegurandoMouse <= 0.5f)
+                        {
+                            Instantiate(efeitoImpacto[0], hit.transform.position, transform.rotation);
+                        }
+                        else
+                        {
+                            Instantiate(efeitoImpacto[1], hit.transform.position, transform.rotation);
+                        }
+
+                        lavaBall.Clicked();
+
+                        _playerScript.velocidade += 0.25f;
+                        scriptCameraShake.ShakeCamera(0.25f, tempoSegurandoMouse / 5);
+                    }
                 }
             }
 
             tempoSegurandoMouse = 0f;
         }
-        else if (Input.GetMouseButton(0) && PlayerScript.takingDamage == false && PlayerScript.playing == true && _playerScript.vida > 0)
+        else if (Input.GetMouseButton(0) && _playerScript.vida > 0 && !PlayerScript.takingDamage)
         {
             // Segurando botão do mouse.
             if (tempoSegurandoMouse < tempoMaxSegurandoMouse)
@@ -106,7 +123,12 @@ public class ClickManager : MonoBehaviour
             {
                 Camera.main.fieldOfView += Time.deltaTime * 80f;
             }
+            if (Camera.main.fieldOfView > _mainCamFovDefault)
+            {
+                Camera.main.fieldOfView = _mainCamFovDefault;
+            }
 
+            tempoSegurandoMouse = 0f;
             barraDeForcaFundo.SetActive(false);
         }
     }

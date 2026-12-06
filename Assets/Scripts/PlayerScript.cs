@@ -116,7 +116,7 @@ public class PlayerScript : MonoBehaviour
 
         if (playing == true)
         {
-            if (takingDamage == false && _invulnerable == false)
+            if (!takingDamage && !_invulnerable)
             {
                 timeSeconds++;
             }
@@ -164,7 +164,20 @@ public class PlayerScript : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.tag == "Obstaculo" && collision.gameObject.GetComponent<Rigidbody>().constraints == RigidbodyConstraints.FreezeAll)
+        if (collision == null || !playing)
+            return;
+
+        GameObject colObj = collision.gameObject;
+
+        if (colObj == null)
+            return;
+
+        Rigidbody colRb = colObj.GetComponent<Rigidbody>();
+
+        if (colRb == null)
+            return;
+
+        if (colObj.tag == "Obstaculo" && colRb.constraints == RigidbodyConstraints.FreezeAll)
         {
             Instantiate(objetoTriggerAtivarFisica, transform.position, transform.rotation);
 
@@ -199,7 +212,7 @@ public class PlayerScript : MonoBehaviour
 
         yield return new WaitForSeconds(2f);
 
-        velocidade *= 1.5f;
+        velocidade *= 2.5f; // Old value: 1.5f
 
         yield return new WaitForSeconds(1f);
 

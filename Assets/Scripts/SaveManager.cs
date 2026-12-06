@@ -7,15 +7,24 @@ using UnityEngine;
 public static class SaveManager
 {
     public static string SavePath => Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME);
+    public static int LoadedSaveVersion { get; private set; }
 
     public const int SAVE_VERSION = 1;
     public const string SAVE_FILE_NAME = "SaveData.json";
 
     public static void Save()
     {
-        SaveData saveData = new SaveData();
-        string json = JsonUtility.ToJson(saveData, true);
-        File.WriteAllText(SavePath, json);
+        SaveData saveData = new();
+
+        try
+        {
+            string json = JsonUtility.ToJson(saveData, true);
+            File.WriteAllText(SavePath, json);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError(e.Message);
+        }
     }
 
     public static void Load()
@@ -23,8 +32,41 @@ public static class SaveManager
         if (!File.Exists(SavePath))
             return;
 
-        string json = File.ReadAllText(SavePath);
-        SaveData loadedData = JsonUtility.FromJson<SaveData>(json);
+        // Read JSON string.
+        string json = string.Empty;
+
+        try
+        {
+            json = File.ReadAllText(SavePath);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError(e.Message);
+        }
+
+        if (string.IsNullOrEmpty(json))
+            return;
+
+        // Convert JSON from string to SaveData.
+        SaveData loadedData = null;
+
+        try
+        {
+            loadedData = JsonUtility.FromJson<SaveData>(json);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError(e.Message);
+        }
+
+        if (loadedData == null || OptionsManager.Instance == null)
+            return;
+
+        // Set the variables on load.
+        LoadedSaveVersion = loadedData.saveVersion;
+
+        if (LoadedSaveVersion < 1)
+            return;
 
         PlayerScript.timeMinutesRecord = loadedData.recordMinutes;
         PlayerScript.timeSecondsRecord = loadedData.recordSeconds;

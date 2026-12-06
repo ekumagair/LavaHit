@@ -28,11 +28,12 @@ public class OptionCheckbox : MonoBehaviour
 
     public void SetValue(bool value)
     {
-        checkbox.isOn = value;
+        checkbox.SetIsOnWithoutNotify(value);
     }
 
     public void OnClickSound()
     {
-        AudioManager.Instance.PlaySFX(sfxOnClick);
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX(sfxOnClick);
     }
 }

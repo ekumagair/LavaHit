@@ -18,16 +18,19 @@ public class GameplayCanvas : MonoBehaviour
 
     void Update()
     {
-        textHealth.text = _playerScript.vida.ToString();
-        textTime.text = PlayerScript.timeMinutes.ToString() + ":";
+        if (Time.frameCount % 2 == 0)
+        {
+            textHealth.text = _playerScript.vida.ToString();
+            textTime.text = PlayerScript.timeMinutes.ToString() + ":";
 
-        if (PlayerScript.timeSeconds < 10)
-        {
-            textTime.text += "0" + PlayerScript.timeSeconds.ToString();
-        }
-        else
-        {
-            textTime.text += PlayerScript.timeSeconds.ToString();
+            if (PlayerScript.timeSeconds < 10)
+            {
+                textTime.text += "0" + PlayerScript.timeSeconds.ToString();
+            }
+            else
+            {
+                textTime.text += PlayerScript.timeSeconds.ToString();
+            }
         }
 
         if (PlayerScript.playing == true)
