@@ -5888,13 +5888,7 @@ MonoBehaviour:
   vidaEfeito: {fileID: 1876994206929792496, guid: 254e200f6132cf4468d60cbae478e66a, type: 3}
   danoOverlay: {fileID: 6130383080479973491, guid: 71aa01e1cc0140f43acd8a83514b8412, type: 3}
   danoEfeito: {fileID: 8194992990867289339, guid: 99bc28c0d45f51c4fbac01080b73edc7, type: 3}
-  chaoPrefab: {fileID: 8406545065602545644, guid: 89da8b91a5bd2e84d94f90e2a8680b98, type: 3}
-  chaoAtual:
-  - {fileID: 0}
-  - {fileID: 0}
-  proximaDistancia: 0
-  distanciaIntervalo: 300
-  distanciaDeCriacao: 2
+  floorPrefab: {fileID: 8406545065602545644, guid: 89da8b91a5bd2e84d94f90e2a8680b98, type: 3}
 --- !u!135 &1909187180
 SphereCollider:
   m_ObjectHideFlags: 0

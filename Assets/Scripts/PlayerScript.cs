@@ -18,11 +18,10 @@ public class PlayerScript : MonoBehaviour
     public GameObject danoEfeito;
 
     [Header("Scenery generation")]
-    public GameObject chaoPrefab;
-    public GameObject[] chaoAtual;
-    public float proximaDistancia = 0;
-    public float distanciaIntervalo;
-    public int distanciaDeCriacao = 2;
+    public GameObject floorPrefab;
+    private float _floorNextDistance = 0;
+    private float _floorDistanceInterval = 300;
+    private int _floorSpawnDistance = 2;
 
     public static bool playing = false;
     public static bool lost = false;
@@ -53,21 +52,18 @@ public class PlayerScript : MonoBehaviour
     void Update()
     {
         // Ir para frente.
-        if (playing == true && vida > 0)
+        if (playing && vida > 0)
         {
-            transform.Translate(Vector3.forward * velocidade * Time.deltaTime);
+            transform.Translate(Time.deltaTime * velocidade * Vector3.forward);
         }
 
         // Gerar cenário.
-        if (transform.position.z > proximaDistancia)
+        if (_floorDistanceInterval > 0 && transform.position.z > _floorNextDistance)
         {
-            for (int i = 0; i < distanciaDeCriacao; i++)
-            {
-                chaoAtual[i] = Instantiate(chaoPrefab, new Vector3(0, 0, proximaDistancia + (distanciaIntervalo * (i + 1))), transform.rotation);
-                //Destroy(chaoAtual[i], (distanciaIntervalo * distanciaDeCriacao) / (velocidade / 2));
-            }
+            float spawnZ = _floorNextDistance + (_floorDistanceInterval * _floorSpawnDistance);
+            GameObject newScenery = Instantiate(floorPrefab, new Vector3(0, 0, spawnZ), transform.rotation);
 
-            proximaDistancia += distanciaIntervalo;
+            _floorNextDistance += _floorDistanceInterval;
         }
 
         // Não gerar bolas de lava se estiver muito perto de uma barreira.
@@ -111,10 +107,15 @@ public class PlayerScript : MonoBehaviour
 
     private IEnumerator Timer()
     {
+        while (!playing || lost)
+        {
+            yield return null;
+        }
+
         // Contar tempo.
         yield return new WaitForSeconds(1);
 
-        if (playing == true)
+        if (playing)
         {
             if (!takingDamage && !_invulnerable)
             {
@@ -212,7 +213,7 @@ public class PlayerScript : MonoBehaviour
 
         yield return new WaitForSeconds(2f);
 
-        velocidade *= 2.5f; // Old value: 1.5f
+        velocidade *= 1.5f;
 
         yield return new WaitForSeconds(1f);
 

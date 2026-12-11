@@ -12,7 +12,8 @@ public class LavaBall : MonoBehaviour
     private Rigidbody _rigidBody;
     private PlayerScript _playerScript;
     private float _impulseStrength;
-    private bool _hadCollision = false;
+    private int _collisionAmount = 0;
+    private bool _finishedCollision = false;
 
     void Start()
     {
@@ -39,13 +40,14 @@ public class LavaBall : MonoBehaviour
     {
         if (other.gameObject.tag == "Deletar")
         {
+            _finishedCollision = true;
             Destroy(gameObject, 3f);
         }
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (_hadCollision)
+        if (_finishedCollision)
             return;
 
         Rigidbody rigidBody = collision.gameObject.GetComponent<Rigidbody>();
@@ -53,7 +55,7 @@ public class LavaBall : MonoBehaviour
         if (rigidBody == null)
             return;
 
-        if (collision.gameObject.tag == "Obstaculo" && rigidBody != null && impulsionado)
+        if (collision.gameObject.tag == "Obstaculo" && impulsionado)
         {
             //Debug.Log("Colidiu com obstáculo");
 
@@ -77,7 +79,10 @@ public class LavaBall : MonoBehaviour
                 }
             }
 
-            _hadCollision = true;
+            _collisionAmount++;
+
+            if (_collisionAmount >= 5)
+                _finishedCollision = true;
         }
     }
 }

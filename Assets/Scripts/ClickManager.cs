@@ -27,9 +27,10 @@ public class ClickManager : MonoBehaviour
 
     void Start()
     {
-        tempoSegurandoMouse = 0f;
         _mainCamFovDefault = Camera.main.fieldOfView;
         _playerScript = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerScript>();
+
+        tempoSegurandoMouse = 0f;
         barraDeForcaEfeito.SetActive(false);
     }
 
